@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1db06a">
+<title>CleanUp Challenge Lecce</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#16a25f;--b:#1b8fc9;--mint:#d9f2e3;--bg:#f3f6f5;--card:#fff;--tx:#14211b;--mu:#66756d;--ln:#e3ebe7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1713;--card:#18231d;--tx:#eaf3ee;--mu:#93a69b;--ln:#26352d;--mint:#173826}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:Roboto,system-ui,sans-serif;background:var(--bg);color:var(--tx);display:flex;justify-content:center}
+#app{width:100%;max-width:430px;height:100%;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden}
+header{background:var(--card);padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:Montserrat,sans-serif;font-weight:800;font-size:25px;line-height:.95;color:var(--g)}.logo span{color:var(--b);display:block}
+.hi{text-align:center;font-size:11px;font-weight:500}.av{width:42px;height:42px;border-radius:50%;background:#bfe3f3;display:grid;place-items:center;font-size:24px;margin:0 auto 2px}
+main{flex:1;overflow-y:auto;padding-bottom:16px}
+section.tab{display:none}section.tab.on{display:block}
+.hero{background:var(--mint);padding:10px 16px 14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--g) calc(var(--p)*1%),#bfe0ee 0)}
+.ring i{width:74px;height:74px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font:800 30px Montserrat;color:var(--g);font-style:normal}
+.pts{width:100%;font-size:13px}.pts b{font-size:15px}
+.badges{display:flex;gap:10px;flex:1;justify-content:space-around}.bd{text-align:center;font-size:10px;font-weight:500;width:62px}
+.bd div{width:46px;height:46px;border-radius:50%;margin:0 auto 3px;display:grid;place-items:center;font-size:22px;background:#fff3d6;border:3px solid #e8a93a}
+h2{font:800 14px Montserrat,sans-serif;text-transform:uppercase;padding:14px 16px 8px}
+h2 small{font:400 11px Roboto;text-transform:none;color:var(--mu)}
+.row{display:flex;gap:10px;overflow-x:auto;padding:0 16px 6px;scroll-snap-type:x mandatory}
+.row::-webkit-scrollbar{display:none}
+.ch{flex:0 0 150px;scroll-snap-align:start;background:var(--card);border-radius:14px;box-shadow:0 2px 8px #0001;overflow:hidden;display:flex;flex-direction:column}
+.ch .im{height:74px;display:grid;place-items:center;font-size:38px}.ch .bt{padding:8px}
+.ch b{font-size:13px;display:block}.ch em{font-style:normal;color:var(--g);font-weight:700;font-size:13px}
+button{font:700 12px Roboto;border:0;border-radius:99px;padding:9px 12px;background:var(--g);color:#fff;width:100%;margin-top:6px;cursor:pointer}
+button.bl{background:var(--b)}button.gh{background:var(--ln);color:var(--tx)}button:disabled{opacity:.5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
+.two h2{padding:14px 0 8px;font-size:12px}
+.map{background:#e8eee9;border-radius:14px;height:130px;position:relative;overflow:hidden}
+.mapbig{height:calc(100vh - 230px);min-height:330px}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-100%);font-size:24px;cursor:pointer;filter:drop-shadow(0 2px 2px #0004)}
+.me{position:absolute;width:16px;height:16px;border-radius:50%;background:#1b8fc9;border:3px solid #fff;box-shadow:0 0 0 8px #1b8fc933;transform:translate(-50%,-50%)}
+.lb{background:var(--card);border-radius:14px;box-shadow:0 2px 8px #0001;overflow:hidden;font-size:11px;text-align:center;height:130px;display:flex;flex-direction:column;justify-content:space-between}
+.lb .t{padding:12px 6px;font-size:22px;display:flex;justify-content:center;gap:8px;align-items:flex-end}
+.lb .me2{background:var(--g);color:#fff;padding:8px;font-weight:700}
+.rw{flex:0 0 112px;background:var(--card);border-radius:14px;padding:12px 6px;text-align:center;box-shadow:0 2px 8px #0001;font-size:12px;font-weight:500;scroll-snap-align:start}
+.rw div{font-size:32px;margin-bottom:4px}.rw small{color:var(--mu)}
+nav{display:flex;background:var(--card);border-top:1px solid var(--ln);padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px))}
+nav a{flex:1;text-align:center;font-size:10.5px;color:var(--mu);padding:4px 0;cursor:pointer;font-weight:500}
+nav a span{display:block;font-size:21px;filter:grayscale(1);opacity:.7}nav a.on{color:var(--g);font-weight:700}nav a.on span{filter:none;opacity:1}
+.list{padding:0 16px;display:grid;gap:10px}
+.item{background:var(--card);border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center;box-shadow:0 2px 8px #0001}
+.item .ic{font-size:30px;width:48px;height:48px;border-radius:12px;background:var(--mint);display:grid;place-items:center;flex:none}
+.item .tx{flex:1;font-size:12px;color:var(--mu)}.item .tx b{display:block;color:var(--tx);font-size:14px}
+.item button{width:auto;margin:0;flex:none}
+.seg{display:flex;margin:0 16px 12px;background:var(--ln);border-radius:99px;padding:3px}
+.seg a{flex:1;text-align:center;padding:8px;font-size:12px;font-weight:700;border-radius:99px;cursor:pointer;color:var(--mu)}.seg a.on{background:var(--g);color:#fff}
+.pos{font:800 15px Montserrat;width:26px;color:var(--mu)}.item.you{outline:2px solid var(--g)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px}
+.stats div{background:var(--card);border-radius:14px;padding:12px 4px;text-align:center;font-size:11px;color:var(--mu)}.stats b{display:block;font:800 17px Montserrat;color:var(--tx)}
+.quiz{margin:0 16px;background:var(--card);border-radius:14px;padding:14px;font-size:13px}.quiz button{margin-top:8px}
+#ov{position:absolute;inset:0;background:#000a;display:none;align-items:flex-end;z-index:9}#ov.on{display:flex}
+#sh{background:var(--card);width:100%;border-radius:22px 22px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));text-align:center}
+#sh h3{font:800 18px Montserrat;margin-bottom:6px}#sh p{font-size:13px;color:var(--mu);margin-bottom:10px}
+.spin{width:44px;height:44px;border:5px solid var(--ln);border-top-color:var(--g);border-radius:50%;margin:10px auto;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
+.code{font:700 22px monospace;letter-spacing:3px;background:var(--mint);border-radius:10px;padding:12px;margin:8px 0}
+#toast{position:absolute;top:70px;left:50%;transform:translate(-50%,-30px);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:13px;font-weight:700;opacity:0;transition:.3s;z-index:20;pointer-events:none;white-space:nowrap}#toast.on{opacity:1;transform:translate(-50%,0)}
+</style></head><body>
+<div id="app">
+<header><div class="logo">CLEANUP<span>CHALLENGE</span></div><div class="hi"><div class="av">🧑🏽</div>Ciao, <span id="nm"></span>!</div></header>
+<main>
+<section class="tab on" id="t0">
+ <div class="hero"><div class="pts">Punti Totali: <b id="pt">0</b></div>
+  <div><div class="ring" id="ring"><i id="lv">1</i></div><div style="font-size:11px;margin-top:4px" id="lvn">Livello 1: Novizio</div></div>
+  <div class="badges" id="bds"></div></div>
+ <h2>Sfide disponibili</h2><div class="row" id="hch"></div>
+ <div class="two"><div><h2>Sfide vicine a te</h2><div class="map" id="mini"></div></div>
+ <div><h2>Leaderboard <small>(Eco League)</small></h2><div class="lb"><div class="t"><span>🧑🏻</span><span style="font-size:34px">🏆</span><span>👩🏽</span></div><div style="padding-bottom:8px">Top 100 (Posiz. <b class="rk">150</b>)</div><div class="me2">TU (Posiz. <span class="rk">150</span>) · <span class="pt2">0</span> pti</div></div></div></div>
+ <h2>Rewards / Negozio <small><br>Coupon e sconti dei locali di Lecce</small></h2><div class="row" id="hrw"></div>
+ <h2>Il tuo impatto</h2><div class="stats"><div>♻️<b id="kg">0 kg</b>Rifiuti</div><div>🌳<b id="tr">0</b>Alberi</div><div>🚲<b id="co">0 kg</b>CO₂ evitata</div></div>
+</section>
+<section class="tab" id="t1"><h2>Mappa · Lecce 73100</h2><div style="padding:0 16px"><div class="map mapbig" id="big"></div></div></section>
+<section class="tab" id="t2"><h2>Tutte le sfide</h2><div class="list" id="chl"></div>
+ <h2>Quiz lampo <small>+50 pti</small></h2><div class="quiz"><b>A Lecce, dove va lo scontrino fiscale in carta termica?</b><button class="gh" onclick="quiz(0)">📄 Nel mastello Carta</button><button class="gh" onclick="quiz(1)">🗑️ Nel Secco Residuo</button></div></section>
+<section class="tab" id="t3"><h2>Eco League Lecce</h2><div class="seg" id="seg"></div><div class="list" id="lbl"></div></section>
+<section class="tab" id="t4"><h2>Premi <small>· <b id="pt3">0</b> pti disponibili</small></h2><div class="list" id="rwl"></div></section>
+</main>
+<nav id="nav"></nav>
+<div id="ov"><div id="sh"></div></div><div id="toast"></div>
+</div>
+<script>
+var S={name:"",pts:0,kg:0,trees:0,done:{},got:{},tab:0,seg:0},ob=0;try{var sv=JSON.parse(localStorage.getItem("cuc")||"null");if(sv)for(var k in sv)S[k]=sv[k]}catch(e){}
+function save(){try{localStorage.setItem("cuc",JSON.stringify(S))}catch(e){}}
+var CH=[{id:0,n:"Pulisci Villa Comunale",p:150,i:"🌳",c:"#c5e8d2",a:"gps",x:30,y:35},{id:1,n:"Raccolta Differenziata",p:100,i:"🗑️",c:"#fde3cc",a:"prova",x:62,y:30},{id:2,n:"Cleanup San Cataldo",p:200,i:"🏖️",c:"#cfe9f7",a:"gps",x:80,y:75},{id:3,n:"Piazza Sant'Oronzo",p:120,i:"🏛️",c:"#f3e6c8",a:"gps",x:50,y:55},{id:4,n:"Parco Belloluogo",p:150,i:"🌿",c:"#d3ecc3",a:"gps",x:20,y:72},{id:5,n:"Mobilità Green Porta Napoli",p:80,i:"🚲",c:"#e0dcf5",a:"prova",x:70,y:50}];
+var RW=[{n:"Sconto 10% Cinema Massimo",p:500,i:"🎟️"},{n:"Caffè Gratis Non solo caffè",p:200,i:"☕"},{n:"Buono Spesa €10 Market Bio",p:1000,i:"🛒"},{n:"Noleggio bici Cicloffi",p:750,i:"🚲"}];
+var LB=[["Banzi Bazoli",3420,"🏫"],["Palmieri",3105,"🏫"],["Galilei-Costa",2890,"🏫"],["Enrico Fermi",2640,"🏫"]];
+var IND=[["Giulia R.",2310],["Marco D.",2105],["Sofia L.",1980],["Tu",0]];
+var CLS=[["4B Banzi Bazoli",1240],["3A Palmieri",1105],["5C Galilei-Costa",990],["2D Fermi",870]];
+var LV=[[0,"Novizio"],[300,"Esploratore"],[600,"Custode"],[900,"Difensore"],[1200,"Eco-Guerriero"],[2000,"Eco-Eroe"]];
+function $(i){return document.getElementById(i)}
+function lvl(){var l=0;LV.forEach(function(x,i){if(S.pts>=x[0])l=i});return l}
+function toast(t){var e=$("toast");e.textContent=t;e.className="on";setTimeout(function(){e.className=""},2200)}
+function mapHTML(pins,big){var s='<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 40 L100 55 M0 80 L100 20 M25 0 L45 100 M75 0 L60 100" stroke="#fff" stroke-width="4" fill="none"/><path d="M0 62 L100 80" stroke="#bcd8c6" stroke-width="7" fill="none"/><circle cx="50" cy="52" r="14" fill="none" stroke="#fff" stroke-width="2.5"/></svg>';
+ pins.forEach(function(c){s+='<div class="pin" style="left:'+c.x+'%;top:'+c.y+'%" onclick="'+(big?'pinTap('+c.id+')':'go(1)')+'">'+(S.done[c.id]?"✅":"📍")+'</div>'});
+ return s+'<div class="me" style="left:50%;top:52%"></div>'}
+function pinTap(i){var c=CH[i];sheet('<h3>'+c.i+' '+c.n+'</h3><p>+'+c.p+' pti · Lecce 73100</p>'+(S.done[i]?'<p>✅ Già completata</p>':'<button onclick="start('+i+')">'+(c.a=="gps"?"INIZIA":"CARICA PROVA")+'</button>')+'<button class="gh" onclick="closeS()">Chiudi</button>')}
+function sheet(h){$("sh").innerHTML=h;$("ov").className="on"}function closeS(){$("ov").className=""}
+$("ov").onclick=function(e){if(e.target==this&&!ob)closeS()};
+function welcome(){ob=1;sheet('<h3>🌿 Benvenuto a Lecce!</h3><p>Pulisci la città, scala la classifica e vinci premi veri. Parti dal Livello 1: come ti chiami?</p><input id="inm" maxlength="16" placeholder="Il tuo nome" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:16px Roboto;margin-bottom:6px"><button onclick="S.name=($(\'inm\').value||\'Amico\').trim();ob=0;closeS();render()">INIZIA L\'AVVENTURA</button>')}
+function start(i){var c=CH[i];if(S.done[i])return;
+ sheet('<h3>'+(c.a=="gps"?"Verifica GPS…":"Caricamento prova…")+'</h3><div class="spin"></div><p>'+(c.a=="gps"?"Controllo la tua posizione a Lecce":"Invio foto/video per la convalida")+'</p>');
+ setTimeout(function(){S.done[i]=1;S.pts+=c.p;S.kg+=(i%3)+1.5;if(i==0||i==4)S.trees++;
+  sheet('<h3>✅ Sfida completata!</h3><p>'+(c.a=="gps"?"GPS Lecce verificato ✓":"Prova ricevuta ✓")+'</p><div class="code">+'+c.p+' PTI</div><button onclick="closeS()">Fantastico!</button>');render()},1800)}
+function quiz(a){if(S.done.q)return toast("Quiz già completato");S.done.q=1;if(a==0){S.pts+=50;toast("Esatto! +50 pti 🎉")}else toast("Ops: la carta termica va nel Secco ❌");render()}
+function redeem(i){var r=RW[i];if(S.pts<r.p)return;S.pts-=r.p;S.got[i]=1;var code="LCE-"+Math.random().toString(36).slice(2,8).toUpperCase();
+ sheet('<h3>'+r.i+' '+r.n+'</h3><p>Mostra questo codice in cassa:</p><div class="code">'+code+'</div><button onclick="closeS()">Chiudi</button>');render()}
+function chCard(c){return '<div class="ch"><div class="im" style="background:'+c.c+'">'+c.i+'</div><div class="bt"><b>'+c.n+'</b><em>+'+c.p+' pti</em><button class="'+(c.a=="gps"?"":"bl")+'" '+(S.done[c.id]?"disabled":"")+' onclick="start('+c.id+')">'+(S.done[c.id]?"FATTA ✓":c.a=="gps"?"INIZIA":"CARICA PROVA")+'</button></div></div>'}
+function render(){var l=lvl(),nx=LV[l+1]?LV[l+1][0]:LV[l][0]+1,pr=Math.min(100,(S.pts-LV[l][0])/(nx-LV[l][0])*100);
+ $("pt").textContent=S.pts;$("pt3").textContent=S.pts;$("lv").textContent=l+1;$("lvn").textContent="Livello "+(l+1)+": "+LV[l][1];$("ring").style.setProperty("--p",pr);
+ $("kg").textContent=S.kg.toFixed(1).replace(".",",")+" kg";$("tr").textContent=S.trees;
+ var rk=Math.max(1,150-Math.floor(S.pts/12));document.querySelectorAll(".rk").forEach(function(e){e.textContent=rk});document.querySelectorAll(".pt2").forEach(function(e){e.textContent=S.pts});
+ $("nm").textContent=S.name||"Amico";$("co").textContent="-"+(S.kg*1.7).toFixed(1).replace(".",",")+" kg";var nd=Object.keys(S.done).length,B=[["✅","Cittadino Attivo",nd>0],["🌳","Albero Piantato",S.trees>0],["🏖️","Eroe San Cataldo",!!S.done[2]]];$("bds").innerHTML=B.map(function(b){return '<div class="bd" style="'+(b[2]?"":"opacity:.35;filter:grayscale(1)")+'"><div>'+(b[2]?b[0]:"🔒")+"</div>"+b[1]+"</div>"}).join("");save();
+ $("hch").innerHTML=CH.map(chCard).join("");
+ $("hrw").innerHTML=RW.map(function(r){return '<div class="rw"><div>'+r.i+'</div>'+r.n+'<br><small>('+r.p+' pti)</small></div>'}).join("");
+ $("mini").innerHTML=mapHTML(CH.slice(0,4),false);$("big").innerHTML=mapHTML(CH,true);
+ $("chl").innerHTML=CH.map(function(c){return '<div class="item"><div class="ic">'+c.i+'</div><div class="tx"><b>'+c.n+'</b>+'+c.p+' pti · '+(c.a=="gps"?"Check GPS":"Foto/Video")+'</div><button class="'+(c.a=="gps"?"":"bl")+'" '+(S.done[c.id]?"disabled":"")+' onclick="start('+c.id+')">'+(S.done[c.id]?"✓":c.a=="gps"?"INIZIA":"PROVA")+'</button></div>'}).join("");
+ var d=S.seg==0?IND.map(function(x,i){return i==3?[(S.name||"Tu")+" (Tu)",S.pts]:x}):S.seg==1?CLS:LB;d=d.slice().sort(function(a,b){return b[1]-a[1]});
+ $("seg").innerHTML=["Individuale","Tra Classi","Tra Scuole"].map(function(t,i){return '<a class="'+(S.seg==i?"on":"")+'" onclick="S.seg='+i+';render()">'+t+'</a>'}).join("");
+ $("lbl").innerHTML=d.map(function(x,i){return '<div class="item'+(x[0].indexOf("Tu")>0?" you":"")+'"><div class="pos">'+(i+1)+'°</div><div class="tx"><b>'+x[0]+'</b>'+x[1]+' pti</div><span style="font-size:22px">'+["🥇","🥈","🥉","🏅"][i]+'</span></div>'}).join("");
+ $("rwl").innerHTML=RW.map(function(r,i){var ok=S.pts>=r.p;return '<div class="item"><div class="ic">'+r.i+'</div><div class="tx"><b>'+r.n+'</b>'+r.p+' pti</div><button '+(ok?"":"disabled")+' onclick="redeem('+i+')">'+(ok?"RISCATTA":"BLOCCATO")+'</button></div>'}).join("")}
+function go(n){S.tab=n;document.querySelectorAll(".tab").forEach(function(e,i){e.className="tab"+(i==n?" on":"")});
+ document.querySelectorAll("nav a").forEach(function(e,i){e.className=i==n?"on":""});try{location.hash="t"+n}catch(e){}$("t"+n).parentNode.scrollTop=0}
+$("nav").innerHTML=[["🏠","Home"],["📍","Mappa"],["🏆","Sfide"],["📊","Classifiche"],["🎁","Premi"]].map(function(x,i){return '<a onclick="go('+i+')"><span>'+x[0]+'</span>'+x[1]+'</a>'}).join("");
+render();go(0);if(!S.name)welcome();
+</script></body></html>
