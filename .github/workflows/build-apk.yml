@@ -9,8 +9,8 @@ jobs:
         with: {node-version: 20}
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: 17}
-      - run: mkdir -p www && cp index.html www/index.html
       - run: npm install
+      - run: mkdir -p www && cp index.html www/index.html && cp node_modules/leaflet/dist/leaflet.js node_modules/leaflet/dist/leaflet.css www/ && cp -r node_modules/leaflet/dist/images www/images
       - run: npx cap add android
       - run: |
           sed -i 's#</manifest>#<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/><uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/><uses-permission android:name="android.permission.CAMERA"/></manifest>#' android/app/src/main/AndroidManifest.xml
