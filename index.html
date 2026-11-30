@@ -4,6 +4,7 @@
 <meta name="theme-color" content="#1db06a">
 <title>CleanUp Challenge Lecce</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="leaflet.css"><script src="leaflet.js"></script>
 <style>
 :root{--g:#16a25f;--b:#1b8fc9;--mint:#d9f2e3;--bg:#f3f6f5;--card:#fff;--tx:#14211b;--mu:#66756d;--ln:#e3ebe7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1713;--card:#18231d;--tx:#eaf3ee;--mu:#93a69b;--ln:#26352d;--mint:#173826}}
@@ -30,13 +31,14 @@ h2 small{font:400 11px Roboto;text-transform:none;color:var(--mu)}
 .ch .im{height:74px;display:grid;place-items:center;font-size:38px}.ch .bt{padding:8px}
 .ch b{font-size:13px;display:block}.ch em{font-style:normal;color:var(--g);font-weight:700;font-size:13px}
 .in{width:100%;padding:12px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:16px Roboto;margin-bottom:8px}
+.pin2{font-size:26px;line-height:1;text-align:center;filter:drop-shadow(0 2px 2px #0004)}.mctl{position:absolute;right:10px;top:10px;z-index:500;display:flex;flex-direction:column;gap:6px}.mctl button{width:auto;margin:0;padding:8px 10px;box-shadow:0 2px 6px #0004}.leaflet-container{font-family:Roboto,sans-serif}
 button{font:700 12px Roboto;border:0;border-radius:99px;padding:9px 12px;background:var(--g);color:#fff;width:100%;margin-top:6px;cursor:pointer}
 button.bl{background:var(--b)}button.gh{background:var(--ln);color:var(--tx)}button:disabled{opacity:.5}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
 .two h2{padding:14px 0 8px;font-size:12px}
 .map{background:#e8eee9;border-radius:14px;height:130px;position:relative;overflow:hidden}
 .mapbig{height:calc(100vh - 230px);min-height:330px}
-.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map>svg{position:absolute;inset:0;width:100%;height:100%}
 .pin{position:absolute;transform:translate(-50%,-100%);font-size:24px;cursor:pointer;filter:drop-shadow(0 2px 2px #0004)}
 .me{position:absolute;width:16px;height:16px;border-radius:50%;background:#1b8fc9;border:3px solid #fff;box-shadow:0 0 0 8px #1b8fc933;transform:translate(-50%,-50%)}
 .lb{background:var(--card);border-radius:14px;box-shadow:0 2px 8px #0001;overflow:hidden;font-size:11px;text-align:center;height:130px;display:flex;flex-direction:column;justify-content:space-between}
@@ -78,7 +80,7 @@ nav a span{display:block;font-size:21px;filter:grayscale(1);opacity:.7}nav a.on{
  <h2>Rewards / Negozio <small><br>Coupon e sconti dei locali di Lecce</small></h2><div class="row" id="hrw"></div>
  <h2>Il tuo impatto</h2><div class="stats"><div>♻️<b id="kg">0 kg</b>Rifiuti</div><div>🌳<b id="tr">0</b>Alberi</div><div>🚲<b id="co">0 kg</b>CO₂ evitata</div></div>
 </section>
-<section class="tab" id="t1"><h2>Mappa · Lecce 73100</h2><div style="padding:0 16px"><div class="map mapbig" id="big"></div></div></section>
+<section class="tab" id="t1"><h2>Mappa · Lecce 73100</h2><div style="padding:0 16px"><div id="gps" style="font-size:12px;color:var(--mu);margin-bottom:6px">📡 In attesa del GPS…</div><div style="position:relative"><div class="map mapbig" id="big"></div><div class="mctl"><button onclick="mapMe()">📍 Io</button><button class="bl" id="fb" onclick="mapFollow()">🧭 Segui</button><button class="gh" onclick="mapLecce()">🏛️ Lecce</button></div></div></div></section>
 <section class="tab" id="t2"><h2>Tutte le sfide</h2><div class="list" id="chl"></div>
  <h2>Quiz lampo <small>+50 pti</small></h2><div class="quiz"><b>A Lecce, dove va lo scontrino fiscale in carta termica?</b><button class="gh" onclick="quiz(0)">📄 Nel mastello Carta</button><button class="gh" onclick="quiz(1)">🗑️ Nel Secco Residuo</button></div></section>
 <section class="tab" id="t3"><h2>Eco League Lecce</h2><div class="seg" id="seg"></div><div class="list" id="lbl"></div></section>
@@ -113,7 +115,7 @@ function thumb(src){return new Promise(function(ok){var im=new Image();im.onload
 async function getPhoto(){
  if(CAM){try{var r=await CAM.getPhoto({quality:70,resultType:"dataUrl",source:"CAMERA",width:1024});return r.dataUrl}catch(e){if(/cancel/i.test(e.message||""))throw e}}
  return new Promise(function(ok,ko){var f=document.createElement("input");f.type="file";f.accept="image/*";f.setAttribute("capture","environment");f.onchange=function(){var fl=f.files[0];if(!fl)return ko(new Error("cancel"));var rd=new FileReader();rd.onload=function(){ok(rd.result)};rd.readAsDataURL(fl)};f.oncancel=function(){ko(new Error("cancel"))};f.click()})}
-var CH=[{id:0,n:"Pulisci Villa Comunale",p:150,i:"🌳",c:"#c5e8d2",a:"gps",lat:40.3548,lng:18.1693,x:30,y:35},{id:1,n:"Raccolta Differenziata",p:100,i:"🗑️",c:"#fde3cc",a:"prova",x:62,y:30},{id:2,n:"Cleanup San Cataldo",p:200,i:"🏖️",c:"#cfe9f7",a:"gps",lat:40.3939,lng:18.3008,x:80,y:75},{id:3,n:"Piazza Sant'Oronzo",p:120,i:"🏛️",c:"#f3e6c8",a:"gps",lat:40.3529,lng:18.1719,x:50,y:55},{id:4,n:"Parco Belloluogo",p:150,i:"🌿",c:"#d3ecc3",a:"gps",lat:40.3680,lng:18.1620,x:20,y:72},{id:5,n:"Mobilità Green Porta Napoli",p:80,i:"🚲",c:"#e0dcf5",a:"prova",x:70,y:50}];
+var CH=[{id:0,n:"Pulisci Villa Comunale",p:150,i:"🌳",c:"#c5e8d2",a:"gps",lat:40.3548,lng:18.1693,x:30,y:35},{id:1,n:"Raccolta Differenziata",p:100,i:"🗑️",c:"#fde3cc",a:"prova",mp:[40.3586,18.1731],x:62,y:30},{id:2,n:"Cleanup San Cataldo",p:200,i:"🏖️",c:"#cfe9f7",a:"gps",lat:40.3939,lng:18.3008,x:80,y:75},{id:3,n:"Piazza Sant'Oronzo",p:120,i:"🏛️",c:"#f3e6c8",a:"gps",lat:40.3529,lng:18.1719,x:50,y:55},{id:4,n:"Parco Belloluogo",p:150,i:"🌿",c:"#d3ecc3",a:"gps",lat:40.3680,lng:18.1620,x:20,y:72},{id:5,n:"Mobilità Green Porta Napoli",p:80,i:"🚲",c:"#e0dcf5",a:"prova",mp:[40.3516,18.1639],x:70,y:50}];
 var RW=[{n:"Sconto 10% Cinema Massimo",p:500,i:"🎟️"},{n:"Caffè Gratis Non solo caffè",p:200,i:"☕"},{n:"Buono Spesa €10 Market Bio",p:1000,i:"🛒"},{n:"Noleggio bici Cicloffi",p:750,i:"🚲"}];
 var LB=[["Banzi Bazoli",3420,"🏫"],["Palmieri",3105,"🏫"],["Galilei-Costa",2890,"🏫"],["Enrico Fermi",2640,"🏫"]];
 var IND=[["Giulia R.",2310],["Marco D.",2105],["Sofia L.",1980],["Tu",0]];
@@ -125,7 +127,30 @@ function toast(t){var e=$("toast");e.textContent=t;e.className="on";setTimeout(f
 function mapHTML(pins,big){var s='<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 40 L100 55 M0 80 L100 20 M25 0 L45 100 M75 0 L60 100" stroke="#fff" stroke-width="4" fill="none"/><path d="M0 62 L100 80" stroke="#bcd8c6" stroke-width="7" fill="none"/><circle cx="50" cy="52" r="14" fill="none" stroke="#fff" stroke-width="2.5"/></svg>';
  pins.forEach(function(c){s+='<div class="pin" style="left:'+c.x+'%;top:'+c.y+'%" onclick="'+(big?'pinTap('+c.id+')':'go(1)')+'">'+(S.done[c.id]?"✅":"📍")+'</div>'});
  return s+'<div class="me" style="left:50%;top:52%"></div>'}
-function pinTap(i){var c=CH[i];sheet('<h3>'+c.i+' '+c.n+'</h3><p>+'+c.p+' pti · Lecce 73100</p>'+(S.done[i]?'<p>✅ Già completata</p>':'<button onclick="start('+i+')">'+(c.a=="gps"?"INIZIA":"CARICA PROVA")+'</button>')+'<button class="gh" onclick="closeS()">Chiudi</button>')}
+var MP={},LAST=null,W=0,FOLLOW=false;
+function pos(c){return c.lat?[c.lat,c.lng]:c.mp}
+function dtxt(c){if(!LAST)return " · Lecce 73100";var q=pos(c),d=dist(LAST[0],LAST[1],q[0],q[1]);return " · a "+(d>1000?(d/1000).toFixed(1).replace(".",",")+" km":Math.round(d)+" m")+" da te"}
+function mkMap(id,mini){var m=L.map($(id),{zoomControl:!mini,attributionControl:false,dragging:!mini,touchZoom:!mini,scrollWheelZoom:!mini,doubleClickZoom:!mini,boxZoom:false,keyboard:false}).setView([40.3529,18.1719],mini?13:14);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19}).addTo(m);L.control.attribution({prefix:false}).addAttribution("© OpenStreetMap").addTo(m);return {m:m,mk:L.layerGroup().addTo(m)}}
+function drawMaps(){
+ if(!window.L){$("mini").innerHTML=mapHTML(CH.slice(0,4),false);$("big").innerHTML=mapHTML(CH,true);return}
+ if(!MP.mini){MP.mini=mkMap("mini",true);MP.big=mkMap("big",false);setMe()}
+ [["mini",CH.slice(0,4)],["big",CH]].forEach(function(z){var o=MP[z[0]],big=z[0]=="big";o.mk.clearLayers();
+  z[1].forEach(function(c){var p=pos(c),d=!!S.done[c.id];
+   if(big&&c.lat&&!d)L.circle(p,{radius:600,color:"#16a25f",weight:1,fillOpacity:.08}).addTo(o.mk);
+   L.marker(p,{icon:L.divIcon({html:'<div class="pin2">'+(d?"✅":"📍")+"</div>",className:"",iconSize:[28,28],iconAnchor:[14,28]})}).on("click",function(){if(big)pinTap(c.id);else go(1)}).addTo(o.mk)})})}
+function setMe(){if(!LAST||!window.L)return;for(var k in MP){var o=MP[k],ll=[LAST[0],LAST[1]];
+  if(!o.me){o.me=L.circleMarker(ll,{radius:8,color:"#fff",weight:3,fillColor:"#1b8fc9",fillOpacity:1}).addTo(o.m);o.ac=L.circle(ll,{radius:LAST[2],color:"#1b8fc9",weight:1,fillOpacity:.12}).addTo(o.m)}
+  else{o.me.setLatLng(ll);o.ac.setLatLng(ll);o.ac.setRadius(LAST[2])}}
+ if(FOLLOW&&MP.big)MP.big.m.setView([LAST[0],LAST[1]])}
+async function startWatch(){if(W)return;W=1;
+ function cb(c){LAST=[c.latitude,c.longitude,c.accuracy||0];setMe();var g=$("gps");if(g)g.textContent="📡 GPS attivo · precisione ±"+Math.round(c.accuracy||0)+" m"}
+ function bad(){var g=$("gps");if(g)g.textContent="⚠️ GPS non attivo: abilita la posizione nelle impostazioni"}
+ if(GEO){try{var pm=await GEO.checkPermissions();if(pm.location!=="granted")await GEO.requestPermissions();await GEO.watchPosition({enableHighAccuracy:true},function(p,e){if(p&&p.coords)cb(p.coords);else bad()});return}catch(e){}}
+ if(navigator.geolocation)navigator.geolocation.watchPosition(function(p){cb(p.coords)},bad,{enableHighAccuracy:true,maximumAge:3000,timeout:20000});else bad()}
+function mapMe(){if(LAST&&MP.big)MP.big.m.setView([LAST[0],LAST[1]],16);else toast("Posizione non ancora disponibile")}
+function mapLecce(){if(MP.big)MP.big.m.setView([40.3529,18.1719],14)}
+function mapFollow(){FOLLOW=!FOLLOW;$("fb").textContent=FOLLOW?"🧭 Seguo…":"🧭 Segui";if(FOLLOW)mapMe()}
+function pinTap(i){var c=CH[i];sheet('<h3>'+c.i+' '+c.n+'</h3><p>+'+c.p+' pti'+dtxt(c)+'</p>'+(S.done[i]?'<p>✅ Già completata</p>':'<button onclick="start('+i+')">'+(c.a=="gps"?"INIZIA":"CARICA PROVA")+'</button>')+'<button class="gh" onclick="closeS()">Chiudi</button>')}
 function sheet(h){$("sh").innerHTML=h;$("ov").className="on"}function closeS(){$("ov").className=""}
 $("ov").onclick=function(e){if(e.target==this&&!ob)closeS()};
 
@@ -152,14 +177,14 @@ function render(){var l=lvl(),nx=LV[l+1]?LV[l+1][0]:LV[l][0]+1,pr=Math.min(100,(
  $("nm").textContent=S.name||"Amico";$("co").textContent="-"+(S.kg*1.7).toFixed(1).replace(".",",")+" kg";var nd=Object.keys(S.done).length,B=[["✅","Cittadino Attivo",nd>0],["🌳","Albero Piantato",S.trees>0],["🏖️","Eroe San Cataldo",!!S.done[2]]];$("bds").innerHTML=B.map(function(b){return '<div class="bd" style="'+(b[2]?"":"opacity:.35;filter:grayscale(1)")+'"><div>'+(b[2]?b[0]:"🔒")+"</div>"+b[1]+"</div>"}).join("");save();
  $("hch").innerHTML=CH.map(chCard).join("");
  $("hrw").innerHTML=RW.map(function(r){return '<div class="rw"><div>'+r.i+'</div>'+r.n+'<br><small>('+r.p+' pti)</small></div>'}).join("");
- $("mini").innerHTML=mapHTML(CH.slice(0,4),false);$("big").innerHTML=mapHTML(CH,true);
+ drawMaps();
  $("chl").innerHTML=CH.map(function(c){return '<div class="item"><div class="ic">'+c.i+'</div><div class="tx"><b>'+c.n+'</b>+'+c.p+' pti · '+(c.a=="gps"?"Check GPS":"Foto/Video")+'</div><button class="'+(c.a=="gps"?"":"bl")+'" '+(S.done[c.id]?"disabled":"")+' onclick="start('+c.id+')">'+(S.done[c.id]?"✓":c.a=="gps"?"INIZIA":"PROVA")+'</button></div>'}).join("");
  var d=S.seg==0?IND.map(function(x,i){return i==3?[(S.name||"Tu")+" (Tu)",S.pts]:x}):S.seg==1?CLS:LB;d=d.slice().sort(function(a,b){return b[1]-a[1]});
  $("seg").innerHTML=["Individuale","Tra Classi","Tra Scuole"].map(function(t,i){return '<a class="'+(S.seg==i?"on":"")+'" onclick="S.seg='+i+';render()">'+t+'</a>'}).join("");
  $("lbl").innerHTML=d.map(function(x,i){return '<div class="item'+(x[0].indexOf("Tu")>0?" you":"")+'"><div class="pos">'+(i+1)+'°</div><div class="tx"><b>'+x[0]+'</b>'+x[1]+' pti</div><span style="font-size:22px">'+["🥇","🥈","🥉","🏅"][i]+'</span></div>'}).join("");
  $("rwl").innerHTML=RW.map(function(r,i){var ok=S.pts>=r.p;return '<div class="item"><div class="ic">'+r.i+'</div><div class="tx"><b>'+r.n+'</b>'+r.p+' pti</div><button '+(ok?"":"disabled")+' onclick="redeem('+i+')">'+(ok?"RISCATTA":"BLOCCATO")+'</button></div>'}).join("")}
 function go(n){S.tab=n;document.querySelectorAll(".tab").forEach(function(e,i){e.className="tab"+(i==n?" on":"")});
- document.querySelectorAll("nav a").forEach(function(e,i){e.className=i==n?"on":""});try{location.hash="t"+n}catch(e){}$("t"+n).parentNode.scrollTop=0}
+ document.querySelectorAll("nav a").forEach(function(e,i){e.className=i==n?"on":""});try{location.hash="t"+n}catch(e){}$("t"+n).parentNode.scrollTop=0;if(U)startWatch();if(MP.big)setTimeout(function(){MP.big.m.invalidateSize();MP.mini.m.invalidateSize()},60)}
 $("nav").innerHTML=[["🏠","Home"],["📍","Mappa"],["🏆","Sfide"],["📊","Classifiche"],["🎁","Premi"]].map(function(x,i){return '<a onclick="go('+i+')"><span>'+x[0]+'</span>'+x[1]+'</a>'}).join("");
 init();
 </script></body></html>
